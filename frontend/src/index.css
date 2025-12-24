@@ -1,0 +1,187 @@
+/* ============================================
+   Styles globaux de l'application
+   Inclut Tailwind CSS et les styles personnalisés
+   ============================================ */
+
+/* Import des directives Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   Styles de base personnalisés
+   ============================================ */
+
+/* Configuration de la police et du style de base pour toute l'application */
+@layer base {
+  /* Style du body */
+  body {
+    @apply font-sans antialiased; /* Police personnalisée avec lissage des caractères */
+    @apply bg-gray-50; /* Couleur de fond gris clair */
+    @apply text-gray-900; /* Couleur de texte gris foncé */
+  }
+
+  /* Style des titres h1 */
+  h1 {
+    @apply text-3xl font-bold; /* Taille et poids de police */
+  }
+
+  /* Style des titres h2 */
+  h2 {
+    @apply text-2xl font-semibold; /* Taille et poids de police */
+  }
+
+  /* Style des titres h3 */
+  h3 {
+    @apply text-xl font-semibold; /* Taille et poids de police */
+  }
+
+  /* Style des paragraphes */
+  p {
+    @apply text-base leading-relaxed; /* Taille de texte et espacement des lignes */
+  }
+}
+
+/* ============================================
+   Composants réutilisables personnalisés
+   ============================================ */
+
+@layer components {
+  /* Style des cartes standard */
+  .card {
+    @apply bg-white rounded-lg shadow-card p-6; /* Fond blanc, coins arrondis, ombre, padding */
+    @apply transition-shadow duration-200; /* Transition fluide de l'ombre */
+  }
+
+  /* Effet hover sur les cartes */
+  .card:hover {
+    @apply shadow-card-hover; /* Ombre plus prononcée au survol */
+  }
+
+  /* Style des boutons primaires */
+  .btn-primary {
+    @apply bg-primary-500 text-white; /* Couleur de fond primaire, texte blanc */
+    @apply px-6 py-3 rounded-lg; /* Padding et coins arrondis */
+    @apply font-medium; /* Poids de police moyen */
+    @apply transition-all duration-200; /* Transition fluide */
+    @apply hover:bg-primary-600; /* Couleur plus foncée au survol */
+    @apply active:scale-95; /* Légère réduction au clic */
+    @apply disabled:opacity-50 disabled:cursor-not-allowed; /* Style désactivé */
+  }
+
+  /* Style des boutons secondaires */
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-700; /* Couleur de fond grise, texte gris foncé */
+    @apply px-6 py-3 rounded-lg; /* Padding et coins arrondis */
+    @apply font-medium; /* Poids de police moyen */
+    @apply transition-all duration-200; /* Transition fluide */
+    @apply hover:bg-gray-300; /* Couleur plus foncée au survol */
+    @apply active:scale-95; /* Légère réduction au clic */
+  }
+
+  /* Style des badges de statut - Success */
+  .badge-success {
+    @apply bg-success-100 text-success-700; /* Couleur de fond et texte vert */
+    @apply px-3 py-1 rounded-full; /* Padding et coins arrondis */
+    @apply text-sm font-medium; /* Taille et poids de police */
+  }
+
+  /* Style des badges de statut - Warning */
+  .badge-warning {
+    @apply bg-warning-100 text-warning-700; /* Couleur de fond et texte orange */
+    @apply px-3 py-1 rounded-full; /* Padding et coins arrondis */
+    @apply text-sm font-medium; /* Taille et poids de police */
+  }
+
+  /* Style des badges de statut - Danger */
+  .badge-danger {
+    @apply bg-danger-100 text-danger-700; /* Couleur de fond et texte rouge */
+    @apply px-3 py-1 rounded-full; /* Padding et coins arrondis */
+    @apply text-sm font-medium; /* Taille et poids de police */
+  }
+
+  /* Style des badges de statut - Info */
+  .badge-info {
+    @apply bg-primary-100 text-primary-700; /* Couleur de fond et texte bleu */
+    @apply px-3 py-1 rounded-full; /* Padding et coins arrondis */
+    @apply text-sm font-medium; /* Taille et poids de police */
+  }
+
+  /* Style des champs de formulaire */
+  .input-field {
+    @apply w-full px-4 py-2; /* Largeur complète et padding */
+    @apply border border-gray-300 rounded-lg; /* Bordure et coins arrondis */
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500; /* Style du focus */
+    @apply transition-all duration-200; /* Transition fluide */
+  }
+
+  /* Style des labels de formulaire */
+  .input-label {
+    @apply block text-sm font-medium text-gray-700 mb-2; /* Affichage bloc, style de texte */
+  }
+}
+
+/* ============================================
+   Utilitaires personnalisés
+   ============================================ */
+
+@layer utilities {
+  /* Classe pour centrer le contenu */
+  .center-content {
+    @apply flex items-center justify-center; /* Flexbox avec centrage vertical et horizontal */
+  }
+
+  /* Classe pour le texte tronqué avec ellipse */
+  .text-ellipsis {
+    @apply overflow-hidden text-ellipsis whitespace-nowrap; /* Tronque le texte avec ... */
+  }
+
+  /* Classe pour cacher la scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE et Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  /* Cache la scrollbar webkit (Chrome, Safari) */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================
+   Animations personnalisées
+   ============================================ */
+
+/* Animation de fondu entrant */
+@keyframes fadeIn {
+  from {
+    opacity: 0; /* Début: transparent */
+  }
+  to {
+    opacity: 1; /* Fin: opaque */
+  }
+}
+
+/* Animation de glissement vers le haut */
+@keyframes slideUp {
+  from {
+    transform: translateY(10px); /* Début: décalé vers le bas */
+    opacity: 0; /* Début: transparent */
+  }
+  to {
+    transform: translateY(0); /* Fin: position normale */
+    opacity: 1; /* Fin: opaque */
+  }
+}
+
+/* ============================================
+   Classes d'animation réutilisables
+   ============================================ */
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-in-out; /* Applique l'animation de fondu */
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out; /* Applique l'animation de glissement */
+}

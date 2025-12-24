@@ -1,0 +1,7 @@
+# This directory stores uploaded files
+
+Subdirectories will be created automatically:
+- documents/ - ID documents and verification files
+- profiles/ - User profile images
+
+Files are organized by upload type for easy management.
